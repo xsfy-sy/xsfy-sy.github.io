@@ -200,46 +200,45 @@ address { font-style: normal; }
 
 .btn-ghost {
   background: transparent;
-  color: var(--ink);
-  border-color: rgba(26, 22, 16, 0.22);
+  color: var(--navy);
+  border-color: rgba(0, 55, 100, 0.35);
 }
-.btn-ghost:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
-
-/* hero 区域按钮：黑底白字 / 透明描边黑字 */
-.hero-cta .btn-solid {
-  background: #000;
+.btn-ghost:hover {
+  background: var(--navy);
   color: #fff;
-  border-color: #000;
+  border-color: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 55, 100, 0.24);
+}
+
+/* hero 区域按钮：统一网站 navy 主色，精致微交互 */
+.hero-cta .btn {
+  letter-spacing: 0.22em;
+  font-weight: 500;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hero-cta .btn-solid {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.hero-cta .btn-solid:hover {
+  background: #002B4E;
+  border-color: #002B4E;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 55, 100, 0.28);
 }
 .hero-cta .btn-ghost {
   background: transparent;
-  color: #000;
-  border-color: #000;
-}
-.hero-cta .btn:hover {
-  animation: btnShake 0.4s var(--ease);
-  background: inherit;
-  color: inherit;
-  border-color: inherit;
-}
-.hero-cta .btn-solid:hover {
-  background: rgba(0, 0, 0, 0.7);
-  color: #fff;
-  border-color: rgba(0, 0, 0, 0.7);
-  transform: none;
-  box-shadow: none;
+  color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 .hero-cta .btn-ghost:hover {
-  background: transparent;
-  color: #000;
-  border-color: #000;
-}
-@keyframes btnShake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-4px); }
-  40% { transform: translateX(4px); }
-  60% { transform: translateX(-3px); }
-  80% { transform: translateX(3px); }
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 55, 100, 0.28);
 }
 
 .btn-outline {
@@ -1356,8 +1355,6 @@ address { font-style: normal; }
 }
 
 .hero-cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 42px; }
-.hero-cta .btn-ghost { color: #fff; border-color: rgba(255,255,255,0.5); }
-.hero-cta .btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
 
 .hero-scroll {
   position: absolute;
@@ -2725,21 +2722,20 @@ address { font-style: normal; }
   margin-top: 24px;
 }
 .contact-actions .btn:hover {
-  animation: btnShake 0.4s var(--ease);
+  animation: none;
 }
 .contact-actions .btn-solid:hover {
-  background: rgba(0, 0, 0, 0.7);
-  color: #fff;
-  border-color: rgba(0, 0, 0, 0.7);
-  transform: none;
-  box-shadow: none;
+  background: #002B4E;
+  border-color: #002B4E;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 55, 100, 0.24);
 }
 .contact-actions .btn-outline:hover {
-  background: transparent;
-  color: #000;
-  border-color: #000;
-  transform: none;
-  box-shadow: none;
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 55, 100, 0.24);
 }
 .contact-warning {
   margin-top: clamp(24px, 3vw, 36px);
