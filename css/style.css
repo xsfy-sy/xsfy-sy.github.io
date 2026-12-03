@@ -196,7 +196,7 @@ address { font-style: normal; }
   color: #fff;
   border-color: var(--navy);
 }
-.btn-solid:hover { background: #002B4E; border-color: #002B4E; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 55, 100, 0.24); }
+.btn-solid:hover { background: #002B4E; border-color: #002B4E; box-shadow: none; }
 
 .btn-ghost {
   background: transparent;
@@ -223,8 +223,7 @@ address { font-style: normal; }
 .hero-cta .btn-solid:hover {
   background: #002B4E;
   border-color: #002B4E;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 55, 100, 0.18);
+  box-shadow: none;
 }
 .hero-cta .btn-ghost {
   background: transparent;
@@ -2723,8 +2722,7 @@ address { font-style: normal; }
 .contact-actions .btn-solid:hover {
   background: #002B4E;
   border-color: #002B4E;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 55, 100, 0.18);
+  box-shadow: none;
 }
 .contact-actions .btn-outline:hover {
   background: rgba(0, 55, 100, 0.06);
