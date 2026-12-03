@@ -201,14 +201,12 @@ address { font-style: normal; }
 .btn-ghost {
   background: transparent;
   color: var(--navy);
-  border-color: rgba(0, 55, 100, 0.35);
+  border-color: rgba(0, 55, 100, 0.18);
 }
 .btn-ghost:hover {
-  background: var(--navy);
-  color: #fff;
-  border-color: var(--navy);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0, 55, 100, 0.24);
+  background: rgba(0, 55, 100, 0.06);
+  color: var(--navy);
+  border-color: rgba(0, 55, 100, 0.35);
 }
 
 /* hero 区域按钮：统一网站 navy 主色，精致微交互 */
@@ -225,20 +223,18 @@ address { font-style: normal; }
 .hero-cta .btn-solid:hover {
   background: #002B4E;
   border-color: #002B4E;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0, 55, 100, 0.28);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 55, 100, 0.18);
 }
 .hero-cta .btn-ghost {
   background: transparent;
-  color: rgba(255, 255, 255, 0.92);
-  border-color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.88);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 .hero-cta .btn-ghost:hover {
-  background: var(--navy);
+  background: rgba(255, 255, 255, 0.08);
   color: #fff;
-  border-color: var(--navy);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0, 55, 100, 0.28);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .btn-outline {
@@ -2727,15 +2723,15 @@ address { font-style: normal; }
 .contact-actions .btn-solid:hover {
   background: #002B4E;
   border-color: #002B4E;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0, 55, 100, 0.24);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 55, 100, 0.18);
 }
 .contact-actions .btn-outline:hover {
-  background: var(--navy);
-  color: #fff;
-  border-color: var(--navy);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(0, 55, 100, 0.24);
+  background: rgba(0, 55, 100, 0.06);
+  color: var(--navy);
+  border-color: rgba(0, 55, 100, 0.35);
+  transform: none;
+  box-shadow: none;
 }
 .contact-warning {
   margin-top: clamp(24px, 3vw, 36px);
