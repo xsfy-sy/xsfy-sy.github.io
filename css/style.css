@@ -196,7 +196,7 @@ address { font-style: normal; }
   color: #fff;
   border-color: var(--navy);
 }
-.btn-solid:hover { background: #002B4E; border-color: #002B4E; box-shadow: none; }
+.btn-solid:hover { background: #002B4E; border-color: #002B4E; box-shadow: none; opacity: 0.5; }
 
 .btn-ghost {
   background: transparent;
@@ -224,6 +224,7 @@ address { font-style: normal; }
   background: #002B4E;
   border-color: #002B4E;
   box-shadow: none;
+  opacity: 0.5;
 }
 .hero-cta .btn-ghost {
   background: transparent;
@@ -2723,6 +2724,7 @@ address { font-style: normal; }
   background: #002B4E;
   border-color: #002B4E;
   box-shadow: none;
+  opacity: 0.5;
 }
 .contact-actions .btn-outline:hover {
   background: rgba(0, 55, 100, 0.06);
