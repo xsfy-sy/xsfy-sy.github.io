@@ -632,7 +632,10 @@
       e.stopPropagation();
       toggleWish(data, btn);
     });
-    media.appendChild(btn);
+    /* 首页 NEWLY LAUNCHED / POPULAR PICKS 卡片：心形放到信息区右上角（参照 bedsure） */
+    var infoBox = card.querySelector(".product-info");
+    var host = (card.closest && card.closest("#campaign") && infoBox) ? infoBox : media;
+    host.appendChild(btn);
   }
 
   /* 为所有现有产品卡添加心形按钮 */
