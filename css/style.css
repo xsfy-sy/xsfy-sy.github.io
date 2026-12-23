@@ -4636,3 +4636,41 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
   }
   .campaign-cta-btn { margin-top: 4px; }
 }
+
+/* ---------- NEWLY LAUNCHED / POPULAR PICKS：横向滑轨（箭头每次移动一张卡片） ---------- */
+#campaign .product-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 4 * clamp(12px, 1.6vw, 20px)) / 5);
+  grid-template-columns: none;
+  gap: clamp(12px, 1.6vw, 20px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+#campaign .product-grid::-webkit-scrollbar { display: none; }
+#campaign .product-grid .product-card { scroll-snap-align: start; }
+.section-tab-panel .grid-nav-btn[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 1180px) {
+  #campaign .product-grid {
+    grid-auto-columns: calc((100% - 3 * clamp(12px, 1.6vw, 20px)) / 4);
+  }
+}
+@media (max-width: 900px) {
+  #campaign .product-grid {
+    grid-auto-columns: calc((100% - 2 * clamp(12px, 1.6vw, 20px)) / 3);
+  }
+}
+@media (max-width: 640px) {
+  #campaign .product-grid {
+    grid-auto-columns: calc((100% - 12px) / 2);
+    gap: 12px;
+    max-width: none;
+    margin-inline: 0;
+  }
+}

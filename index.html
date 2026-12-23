@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261234" />
+  <link rel="stylesheet" href="css/style.css?v=20261235" />
   <link rel="preload" as="image" href="assets/images/hero-lp-01.jpg" />
   <link rel="preload" as="image" href="assets/images/hero-lp-14.jpg" />
 </head>
@@ -935,6 +935,96 @@
     })();
   </script>
 
+  <script>
+    /* 通用：产品横向滑轨。左右箭头每次只移动一张卡片（卡片宽度 + 间距）的距离 */
+    window.initProductCarousel = function (grid, prevBtn, nextBtn) {
+      if (!grid) return;
+      var anim = null;
+      var index = 0;
+      var scrollTimer = null;
+
+      function stepSize() {
+        var card = grid.querySelector('.product-card');
+        if (!card) return 0;
+        var gap = parseFloat(getComputedStyle(grid).columnGap) || 16;
+        return card.getBoundingClientRect().width + gap;
+      }
+
+      function maxIndex() {
+        var step = stepSize();
+        if (!step) return 0;
+        var max = grid.scrollWidth - grid.clientWidth;
+        return Math.max(0, Math.round(max / step));
+      }
+
+      function updateArrows() {
+        var max = grid.scrollWidth - grid.clientWidth - 2;
+        var canScroll = max > 0;
+        if (prevBtn) prevBtn.disabled = !canScroll || grid.scrollLeft <= 2;
+        if (nextBtn) nextBtn.disabled = !canScroll || grid.scrollLeft >= max;
+      }
+
+      function scrollTo(target) {
+        if (anim) cancelAnimationFrame(anim);
+        var max = grid.scrollWidth - grid.clientWidth;
+        target = Math.max(0, Math.min(max, target));
+        var start = grid.scrollLeft;
+        var dist = target - start;
+        if (!dist) { anim = null; updateArrows(); return; }
+        var t0 = null;
+        var dur = 320;
+        function frame(ts) {
+          if (t0 === null) t0 = ts;
+          var p = Math.min(1, (ts - t0) / dur);
+          var e = 1 - Math.pow(1 - p, 3);
+          grid.scrollLeft = start + dist * e;
+          if (p < 1) {
+            anim = requestAnimationFrame(frame);
+          } else {
+            grid.scrollLeft = target;
+            anim = null;
+            updateArrows();
+          }
+        }
+        anim = requestAnimationFrame(frame);
+      }
+
+      function go(dir) {
+        var step = stepSize();
+        if (!step) return;
+        var base = anim ? index : Math.round(grid.scrollLeft / step);
+        index = Math.max(0, Math.min(maxIndex(), base + dir));
+        scrollTo(index * step);
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', function () { go(-1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { go(1); });
+
+      grid.addEventListener('scroll', function () {
+        updateArrows();
+        if (anim) return;
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          var step = stepSize();
+          if (step) index = Math.max(0, Math.min(maxIndex(), Math.round(grid.scrollLeft / step)));
+        }, 120);
+      }, { passive: true });
+
+      function refresh() {
+        if (!grid.clientWidth) return;   // 面板隐藏时不处理
+        index = Math.max(0, Math.min(maxIndex(), index));
+        if (anim) { cancelAnimationFrame(anim); anim = null; }
+        var step = stepSize();
+        if (step) grid.scrollLeft = index * step;
+        updateArrows();
+      }
+      window.addEventListener('resize', refresh);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(refresh).observe(grid);
+      }
+      updateArrows();
+    };
+  </script>
   <script src="js/products-db.js?v=20261074"></script>
   <script>
     /* 渲染最近上架产品：每页 10 个（5 个一排 = 两排），可用左右按钮轮换翻页
@@ -953,8 +1043,6 @@
 
       var PAGE_SIZE = 5;
       var allProducts = [];
-      var pageCount = 1;
-      var page = 0;
 
       function catLabel(cat) {
         if (!cat) return 'Home Textile';
@@ -963,9 +1051,9 @@
         }).join(' ');
       }
 
-      function renderPage() {
+      function renderAll() {
         grid.innerHTML = '';
-        allProducts.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE).forEach(function (p) {
+        allProducts.forEach(function (p) {
           var firstImg = (p.images && p.images[0]) || '';
           var secondImg = (p.images && p.images[1]) || firstImg;
           var moq = p.moq ? ('MOQ: ' + p.moq) : 'OEM / ODM';
@@ -999,31 +1087,22 @@
         });
       }
 
-      function turn(step) {
-        if (pageCount <= 1) return;
-        page = (page + step + pageCount) % pageCount;
-        renderPage();
-      }
-      if (prevBtn) prevBtn.addEventListener('click', function () { turn(-1); });
-      if (nextBtn) nextBtn.addEventListener('click', function () { turn(1); });
-
       function finish(products) {
         // NEWLY LAUNCHED 与后台"最新上架"视图严格一致：只显示勾选的产品，按 newlyLaunchedOrder 升序
         var list = products || [];
         var marked = list
           .filter(function (p) { return p.newlyLaunched === true; })
           .sort(function (a, b) { return (a.newlyLaunchedOrder || 99999) - (b.newlyLaunchedOrder || 99999); });
-        // 兜底：数据源没有任何勾选时（如新访客的浏览器），按上传时间取最新 10 款，避免板块空白
+        // 兜底：数据源没有任何勾选时（如新访客的浏览器），按上传时间倒序展示全部产品，避免板块空白
         allProducts = marked.length ? marked : list.slice()
-          .sort(function (a, b) { return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0); })
-          .slice(0, PAGE_SIZE);
+          .sort(function (a, b) { return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0); });
         if (allProducts.length === 0) {
           if (emptyTip) emptyTip.style.display = '';
           if (nav) nav.style.display = 'none';
           return;
         }
-        pageCount = Math.ceil(allProducts.length / PAGE_SIZE);
-        renderPage();
+        renderAll();
+        if (window.initProductCarousel) initProductCarousel(grid, prevBtn, nextBtn);
       }
 
       /* 两路并行，谁先 resolve 用谁；各自带超时，避免弱网/隐私模式下一直空白 */
@@ -1074,8 +1153,6 @@
 
       var PAGE_SIZE = 5;
       var allProducts = [];
-      var pageCount = 1;
-      var page = 0;
 
       function catLabel(cat) {
         if (!cat) return 'Home Textile';
@@ -1084,9 +1161,9 @@
         }).join(' ');
       }
 
-      function renderPage() {
+      function renderAll() {
         grid.innerHTML = '';
-        allProducts.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE).forEach(function (p) {
+        allProducts.forEach(function (p) {
           var firstImg = (p.images && p.images[0]) || '';
           var secondImg = (p.images && p.images[1]) || firstImg;
           var moq = p.moq ? ('MOQ: ' + p.moq) : 'OEM / ODM';
@@ -1120,30 +1197,21 @@
         });
       }
 
-      function turn(step) {
-        if (pageCount <= 1) return;
-        page = (page + step + pageCount) % pageCount;
-        renderPage();
-      }
-      if (prevBtn) prevBtn.addEventListener('click', function () { turn(-1); });
-      if (nextBtn) nextBtn.addEventListener('click', function () { turn(1); });
-
       function finish(products) {
         var list = products || [];
         var marked = list
           .filter(function (p) { return p.bestseller === true; })
           .sort(function (a, b) { return (a.bestsellerOrder || 99999) - (b.bestsellerOrder || 99999); });
-        // 兜底：没有"畅销"标记时，按 createdAt 倒序取前 10 款，避免首页显示"No bestsellers yet"
+        // 兜底：没有"畅销"标记时，按 createdAt 倒序展示全部产品，避免首页显示"No bestsellers yet"
         allProducts = marked.length ? marked : list.slice()
-          .sort(function (a, b) { return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0); })
-          .slice(0, PAGE_SIZE);
+          .sort(function (a, b) { return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0); });
         if (allProducts.length === 0) {
           if (emptyTip) emptyTip.style.display = '';
           if (nav) nav.style.display = 'none';
           return;
         }
-        pageCount = Math.ceil(allProducts.length / PAGE_SIZE);
-        renderPage();
+        renderAll();
+        if (window.initProductCarousel) initProductCarousel(grid, prevBtn, nextBtn);
       }
 
       var wait = (typeof ProductsDB !== 'undefined' && ProductsDB.withTimeout)
