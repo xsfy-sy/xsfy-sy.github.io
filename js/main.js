@@ -868,6 +868,61 @@
     wishlistBackdrop.addEventListener("click", function () { openWishlist(false); });
   }
 
+  /* ---------- All Categories 横向滑动（参照 bedsure Shop by Category） ---------- */
+  var spotGrid = doc.getElementById("spotlightGrid");
+  if (spotGrid) {
+    var spotPrev = doc.getElementById("spotlightPrev");
+    var spotNext = doc.getElementById("spotlightNext");
+
+    function spotStep() {
+      var card = spotGrid.querySelector(".spotlight-card");
+      if (!card) return 300;
+      var gap = parseFloat(getComputedStyle(spotGrid).columnGap) || 16;
+      return card.getBoundingClientRect().width + gap;
+    }
+
+    function updateSpotArrows() {
+      var max = spotGrid.scrollWidth - spotGrid.clientWidth - 2;
+      if (spotPrev) spotPrev.disabled = spotGrid.scrollLeft <= 2;
+      if (spotNext) spotNext.disabled = spotGrid.scrollLeft >= max;
+    }
+
+    var spotAnim = null;
+    function spotScrollTo(target) {
+      if (spotAnim) cancelAnimationFrame(spotAnim);
+      var max = spotGrid.scrollWidth - spotGrid.clientWidth;
+      target = Math.max(0, Math.min(max, target));
+      var start = spotGrid.scrollLeft;
+      var dist = target - start;
+      if (!dist) return;
+      var t0 = null;
+      var dur = 320;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min(1, (ts - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        spotGrid.scrollLeft = start + dist * e;
+        if (p < 1) spotAnim = requestAnimationFrame(step);
+        else spotAnim = null;
+      }
+      spotAnim = requestAnimationFrame(step);
+    }
+
+    if (spotPrev) {
+      spotPrev.addEventListener("click", function () {
+        spotScrollTo(spotGrid.scrollLeft - spotStep());
+      });
+    }
+    if (spotNext) {
+      spotNext.addEventListener("click", function () {
+        spotScrollTo(spotGrid.scrollLeft + spotStep());
+      });
+    }
+    spotGrid.addEventListener("scroll", updateSpotArrows, { passive: true });
+    window.addEventListener("resize", updateSpotArrows);
+    updateSpotArrows();
+  }
+
   /* ---------- 初始化 ---------- */
   applyFilterAndPagination();
 

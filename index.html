@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261231" />
+  <link rel="stylesheet" href="css/style.css?v=20261233" />
   <link rel="preload" as="image" href="assets/images/hero-lp-01.jpg" />
   <link rel="preload" as="image" href="assets/images/hero-lp-14.jpg" />
 </head>
@@ -561,7 +561,11 @@
         <div class="block-head reveal">
           <h2 class="block-title">All Categories</h2>
         </div>
-        <div class="spotlight-grid">
+        <div class="spotlight-wrap">
+          <button type="button" class="spotlight-arrow spotlight-arrow--prev" id="spotlightPrev" aria-label="Previous categories" title="Previous categories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+        <div class="spotlight-grid" id="spotlightGrid">
           <a class="spotlight-card reveal" href="bedding.html">
             <div class="spotlight-img">
               <img src="assets/images/page-hero-bedding.jpg" alt="BEDDING" loading="lazy" />
@@ -598,6 +602,10 @@
             </div>
             <h3>OUTDOOR</h3>
           </a>
+        </div>
+          <button type="button" class="spotlight-arrow spotlight-arrow--next" id="spotlightNext" aria-label="Next categories" title="Next categories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -1165,7 +1173,7 @@
       });
     })();
   </script>
-  <script src="js/main.js?v=20261229"></script>
+  <script src="js/main.js?v=20261232"></script>
   <script>
     (function () {
       var carousels = document.querySelectorAll('.contact-carousel');

@@ -1687,14 +1687,19 @@ address { font-style: normal; }
   color: var(--ink);
 }
 
-/* ---------- 品类总览 ---------- */
+/* ---------- 品类总览（参照 bedsure Shop by Category：居中标题 + 竖版大图横排） ---------- */
 .cat-spotlight.section { padding-top: clamp(16px, 2vw, 28px); padding-bottom: 0; }
-.cat-spotlight .block-head { margin-bottom: clamp(10px, 1.4vw, 16px); }
+.cat-spotlight .block-head {
+  justify-content: center;
+  margin-bottom: clamp(18px, 2vw, 28px);
+}
 .cat-spotlight .block-title {
   font-family: var(--sans);
-  font-size: clamp(18px, 2vw, 24px);
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: clamp(19px, 1.8vw, 23px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  text-align: center;
   text-transform: none;
   padding-bottom: 0;
 }
@@ -1750,11 +1755,43 @@ address { font-style: normal; }
   justify-content: space-between;
   margin-bottom: clamp(20px, 3vw, 32px);
 }
+.spotlight-wrap { position: relative; }
 .spotlight-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(20px, 2.6vw, 32px);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * clamp(14px, 1.6vw, 20px)) / 4.35);
+  gap: clamp(14px, 1.6vw, 20px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
 }
+.spotlight-grid::-webkit-scrollbar { display: none; }
+.spotlight-arrow {
+  position: absolute;
+  top: 44%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: opacity 0.25s var(--ease), color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+.spotlight-arrow--prev { left: -14px; }
+.spotlight-arrow--next { right: -14px; }
+.spotlight-arrow svg { width: 20px; height: 20px; }
+.spotlight-arrow:hover { color: #663939; }
+.spotlight-arrow[disabled] { opacity: 0; pointer-events: none; }
 .spotlight-card {
   display: block;
   background: transparent;
@@ -1764,6 +1801,7 @@ address { font-style: normal; }
   box-shadow: none;
   transition: transform 0.5s cubic-bezier(.25,.8,.25,1);
   position: relative;
+  scroll-snap-align: start;
 }
 .spotlight-card::before { display: none; }
 .spotlight-card:hover {
@@ -1773,10 +1811,10 @@ address { font-style: normal; }
 }
 .spotlight-img {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   background: var(--cream);
-  border-radius: 8px;
+  border-radius: 12px;
   margin: 0;
   box-sizing: border-box;
 }
@@ -1801,6 +1839,7 @@ address { font-style: normal; }
   letter-spacing: 0;
   color: var(--navy);
 }
+.cat-spotlight .spotlight-card:hover > h3 { color: #663939; }
 .spotlight-img h3 {
   position: absolute;
   left: 22px; bottom: 18px;
@@ -3139,7 +3178,7 @@ address { font-style: normal; }
   #campaign .product-grid,
   #series .product-grid { grid-template-columns: repeat(3, 1fr); }
   .room-grid { grid-template-columns: repeat(3, 1fr); }
-  .spotlight-grid { grid-template-columns: repeat(3, 1fr); }
+  .spotlight-grid { grid-auto-columns: calc((100% - 2 * clamp(14px, 1.6vw, 20px)) / 3.3); }
 }
 
 @media (max-width: 1023px) {
@@ -3188,7 +3227,12 @@ address { font-style: normal; }
   #series .product-grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; }
   .campaign-cards { grid-template-columns: 1fr; }
   .room-grid { grid-template-columns: repeat(2, 1fr); }
-  .spotlight-grid { grid-template-columns: repeat(2, 1fr); }
+  .spotlight-grid {
+    grid-auto-columns: calc((100% - 14px) / 1.55);
+    gap: 14px;
+  }
+  .spotlight-arrow { display: none; }
+  .cat-spotlight .block-head { align-items: center; }
   .benefits-grid { grid-template-columns: repeat(2, 1fr); }
   .gallery-item,
   .gallery-item:nth-child(3n + 1),
