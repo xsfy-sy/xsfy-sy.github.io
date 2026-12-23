@@ -1759,7 +1759,7 @@ address { font-style: normal; }
 .spotlight-grid {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 3 * clamp(14px, 1.6vw, 20px)) / 4.35);
+  grid-auto-columns: calc((100% - 3 * clamp(14px, 1.6vw, 20px)) / 4);
   gap: clamp(14px, 1.6vw, 20px);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -3178,7 +3178,7 @@ address { font-style: normal; }
   #campaign .product-grid,
   #series .product-grid { grid-template-columns: repeat(3, 1fr); }
   .room-grid { grid-template-columns: repeat(3, 1fr); }
-  .spotlight-grid { grid-auto-columns: calc((100% - 2 * clamp(14px, 1.6vw, 20px)) / 3.3); }
+  .spotlight-grid { grid-auto-columns: calc((100% - 2 * clamp(14px, 1.6vw, 20px)) / 3); }
 }
 
 @media (max-width: 1023px) {
@@ -3228,7 +3228,7 @@ address { font-style: normal; }
   .campaign-cards { grid-template-columns: 1fr; }
   .room-grid { grid-template-columns: repeat(2, 1fr); }
   .spotlight-grid {
-    grid-auto-columns: calc((100% - 14px) / 1.55);
+    grid-auto-columns: calc((100% - 14px) / 2);
     gap: 14px;
   }
   .spotlight-arrow { display: none; }
