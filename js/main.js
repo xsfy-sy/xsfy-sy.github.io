@@ -874,11 +874,19 @@
     var spotPrev = doc.getElementById("spotlightPrev");
     var spotNext = doc.getElementById("spotlightNext");
 
+    /* 每张卡片宽度 + 间距 = 每次点击移动的固定距离 */
     function spotStep() {
       var card = spotGrid.querySelector(".spotlight-card");
       if (!card) return 300;
       var gap = parseFloat(getComputedStyle(spotGrid).columnGap) || 16;
       return card.getBoundingClientRect().width + gap;
+    }
+
+    function spotMaxIndex() {
+      var step = spotStep();
+      if (!step) return 0;
+      var max = spotGrid.scrollWidth - spotGrid.clientWidth;
+      return Math.max(0, Math.round(max / step));
     }
 
     function updateSpotArrows() {
@@ -888,13 +896,20 @@
     }
 
     var spotAnim = null;
+    var spotIndex = 0;
+    var spotScrollTimer = null;
+
     function spotScrollTo(target) {
       if (spotAnim) cancelAnimationFrame(spotAnim);
       var max = spotGrid.scrollWidth - spotGrid.clientWidth;
       target = Math.max(0, Math.min(max, target));
       var start = spotGrid.scrollLeft;
       var dist = target - start;
-      if (!dist) return;
+      if (!dist) {
+        spotAnim = null;
+        updateSpotArrows();
+        return;
+      }
       var t0 = null;
       var dur = 320;
       function step(ts) {
@@ -902,24 +917,51 @@
         var p = Math.min(1, (ts - t0) / dur);
         var e = 1 - Math.pow(1 - p, 3);
         spotGrid.scrollLeft = start + dist * e;
-        if (p < 1) spotAnim = requestAnimationFrame(step);
-        else spotAnim = null;
+        if (p < 1) {
+          spotAnim = requestAnimationFrame(step);
+        } else {
+          spotGrid.scrollLeft = target;
+          spotAnim = null;
+          updateSpotArrows();
+        }
       }
       spotAnim = requestAnimationFrame(step);
     }
 
+    /* 按一下只移动一张卡片的距离（按卡片索引推进，连点也不会错位） */
+    function spotGo(dir) {
+      var step = spotStep();
+      if (!step) return;
+      var base = spotAnim ? spotIndex : Math.round(spotGrid.scrollLeft / step);
+      var idx = Math.max(0, Math.min(spotMaxIndex(), base + dir));
+      spotIndex = idx;
+      spotScrollTo(idx * step);
+    }
+
     if (spotPrev) {
-      spotPrev.addEventListener("click", function () {
-        spotScrollTo(spotGrid.scrollLeft - spotStep());
-      });
+      spotPrev.addEventListener("click", function () { spotGo(-1); });
     }
     if (spotNext) {
-      spotNext.addEventListener("click", function () {
-        spotScrollTo(spotGrid.scrollLeft + spotStep());
-      });
+      spotNext.addEventListener("click", function () { spotGo(1); });
     }
-    spotGrid.addEventListener("scroll", updateSpotArrows, { passive: true });
-    window.addEventListener("resize", updateSpotArrows);
+
+    /* 手动滑动/触屏滑动结束后同步索引，保证下一次点击仍按整张推进 */
+    spotGrid.addEventListener("scroll", function () {
+      updateSpotArrows();
+      if (spotAnim) return;
+      clearTimeout(spotScrollTimer);
+      spotScrollTimer = setTimeout(function () {
+        var step = spotStep();
+        if (step) {
+          spotIndex = Math.max(0, Math.min(spotMaxIndex(), Math.round(spotGrid.scrollLeft / step)));
+        }
+      }, 120);
+    }, { passive: true });
+    window.addEventListener("resize", function () {
+      spotIndex = 0;
+      spotScrollTo(0);
+      updateSpotArrows();
+    });
     updateSpotArrows();
   }
 
