@@ -4716,8 +4716,8 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
   background: #2b2119;
 }
 .promo-banner-card img {
-  object-position: center 58%;
-  filter: saturate(0.98) contrast(1.02);
+  object-position: center 55%;
+  filter: saturate(1.02) contrast(1.01);
 }
 .promo-banner-card img {
   width: 100%;
@@ -4729,43 +4729,43 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
 .promo-banner-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(28, 19, 13, 0.44) 0%, rgba(18, 12, 8, 0.62) 100%);
+  background: linear-gradient(100deg, rgba(250, 247, 239, 0.30) 0%, rgba(250, 247, 239, 0.10) 42%, rgba(250, 247, 239, 0) 66%);
 }
 .promo-banner-body {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: 10px;
-  padding: 24px;
-  text-align: center;
+  padding: 24px clamp(26px, 5vw, 60px) 24px clamp(26px, 6vw, 82px);
+  text-align: left;
 }
 .promo-banner-title {
   font-family: var(--sans);
   font-size: clamp(22px, 2.6vw, 33px);
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: #fff;
+  color: var(--navy);
   line-height: 1.25;
-  text-shadow: 0 1px 14px rgba(20, 13, 9, 0.42);
+  text-shadow: none;
 }
 .promo-banner-text {
-  max-width: 660px;
+  max-width: 430px;
   font-family: var(--sans);
   font-size: clamp(13px, 1.35vw, 16px);
   letter-spacing: 0.01em;
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(0, 55, 100, 0.74);
   line-height: 1.6;
-  text-shadow: 0 1px 10px rgba(20, 13, 9, 0.38);
+  text-shadow: none;
 }
 .promo-banner-btn {
   margin-top: 6px;
   padding: 12px 28px;
   border-radius: 999px;
-  background: #fff;
-  color: var(--navy);
+  background: var(--navy);
+  color: #fff;
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 600;
@@ -4775,6 +4775,9 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
 .promo-banner-card:hover .promo-banner-btn { transform: translateY(-1px); }
 @media (max-width: 900px) {
   .promo-banner-card { aspect-ratio: 1.9 / 1; min-height: 210px; }
+  .promo-banner-body { align-items: center; padding-inline: 24px; text-align: center; }
+  .promo-banner-text { max-width: 560px; }
+  .promo-banner-shade { background: linear-gradient(180deg, rgba(250, 247, 239, 0.60) 0%, rgba(250, 247, 239, 0.34) 100%); }
 }
 @media (max-width: 640px) {
   .promo-banner-card { aspect-ratio: 1.35 / 1; min-height: 250px; }
