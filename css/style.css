@@ -1507,12 +1507,12 @@ address { font-style: normal; }
 .section-tab:hover { color: var(--navy); }
 .section-tab.is-active { color: var(--navy); font-weight: 700; }
 .section-tab.is-active::before { transform: translateY(-50%) scale(1); }
-/* 翻页箭头：参照 bedsure 放在产品行左右两侧边缘，跟随当前标签显示 */
+/* 翻页箭头：放在首/末张卡片图片内部两侧，跟随当前标签显示 */
 .section-tab-panel { position: relative; }
 .section-tab-panel .grid-nav {
   position: absolute;
-  left: -14px;
-  right: -14px;
+  left: 10px;
+  right: 10px;
   top: 32%;
   transform: translateY(-50%);
   display: flex;
@@ -1529,16 +1529,12 @@ address { font-style: normal; }
   width: 40px;
   height: 40px;
 }
-@media (max-width: 1180px) {
-  /* 多行卡片时箭头需跟随首行图片垂直居中，避免压在文字/标签上 */
-  .section-tab-panel .grid-nav { top: 17%; }
-}
 @media (max-width: 640px) {
   .section-tabs-list {
     gap: 24px;
   }
   .section-tab { font-size: 14px; }
-  .section-tab-panel .grid-nav { left: -8px; right: -8px; top: 10%; }
+  .section-tab-panel .grid-nav { left: 6px; right: 6px; }
   .section-tab-panel .grid-nav-btn { width: 32px; height: 32px; }
   .section-tab-panel .grid-nav-btn svg { width: 20px; height: 20px; }
 }
@@ -1582,6 +1578,9 @@ address { font-style: normal; }
 /* NEWLY LAUNCHED / POPULAR PICKS 翻页箭头：深蓝细箭头（bedsure 风格） */
 #campaign .grid-nav-btn {
   color: var(--navy);
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 #campaign .grid-nav-btn svg {
   width: 26px;
@@ -1770,7 +1769,7 @@ address { font-style: normal; }
 .spotlight-grid::-webkit-scrollbar { display: none; }
 .spotlight-arrow {
   position: absolute;
-  top: 44%;
+  top: 45%;
   transform: translateY(-50%);
   z-index: 5;
   display: inline-flex;
@@ -1787,8 +1786,8 @@ address { font-style: normal; }
   cursor: pointer;
   transition: opacity 0.25s var(--ease), color 0.25s var(--ease), background-color 0.25s var(--ease);
 }
-.spotlight-arrow--prev { left: -14px; }
-.spotlight-arrow--next { right: -14px; }
+.spotlight-arrow--prev { left: 12px; }
+.spotlight-arrow--next { right: 12px; }
 .spotlight-arrow svg { width: 20px; height: 20px; }
 .spotlight-arrow:hover { color: #663939; }
 .spotlight-arrow:active { transform: translateY(-50%) scale(0.92); }
