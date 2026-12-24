@@ -1792,7 +1792,9 @@ address { font-style: normal; }
 .spotlight-arrow svg { width: 20px; height: 20px; }
 .spotlight-arrow:hover { color: #663939; }
 .spotlight-arrow:active { transform: translateY(-50%) scale(0.92); }
-.spotlight-arrow[disabled] { opacity: 0; pointer-events: none; }
+/* 到头后箭头隐藏但仍占位拦截点击：不能用 pointer-events:none，
+   否则连点箭头时点击会穿透到下方的分类卡片链接，误触发跳转 */
+.spotlight-arrow[disabled] { opacity: 0; cursor: default; }
 .spotlight-card {
   display: block;
   background: transparent;
@@ -4653,9 +4655,10 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
 }
 #campaign .product-grid::-webkit-scrollbar { display: none; }
 #campaign .product-grid .product-card { scroll-snap-align: start; }
+/* 到头后箭头隐藏但仍拦截点击，避免连点穿透到产品卡片链接而跳转详情页 */
 .section-tab-panel .grid-nav-btn[disabled] {
   opacity: 0;
-  pointer-events: none;
+  cursor: default;
 }
 @media (max-width: 1180px) {
   #campaign .product-grid {
