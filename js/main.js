@@ -910,17 +910,21 @@
         updateSpotArrows();
         return;
       }
+      /* 动画期间关闭 scroll-snap，保证滑动是连续平滑的，而不是瞬间吸附跳变 */
+      spotGrid.style.scrollSnapType = "none";
       var t0 = null;
-      var dur = 320;
+      var dur = 480;
       function step(ts) {
         if (t0 === null) t0 = ts;
         var p = Math.min(1, (ts - t0) / dur);
-        var e = 1 - Math.pow(1 - p, 3);
+        /* easeOutQuart：前段快、后段缓，肉眼看得到高级滑动感 */
+        var e = 1 - Math.pow(1 - p, 4);
         spotGrid.scrollLeft = start + dist * e;
         if (p < 1) {
           spotAnim = requestAnimationFrame(step);
         } else {
           spotGrid.scrollLeft = target;
+          spotGrid.style.scrollSnapType = "";
           spotAnim = null;
           updateSpotArrows();
         }

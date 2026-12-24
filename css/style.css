@@ -1791,6 +1791,7 @@ address { font-style: normal; }
 .spotlight-arrow--next { right: -14px; }
 .spotlight-arrow svg { width: 20px; height: 20px; }
 .spotlight-arrow:hover { color: #663939; }
+.spotlight-arrow:active { transform: translateY(-50%) scale(0.92); }
 .spotlight-arrow[disabled] { opacity: 0; pointer-events: none; }
 .spotlight-card {
   display: block;

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261235" />
+  <link rel="stylesheet" href="css/style.css?v=20261236" />
   <link rel="preload" as="image" href="assets/images/hero-lp-01.jpg" />
   <link rel="preload" as="image" href="assets/images/hero-lp-14.jpg" />
 </head>
@@ -971,17 +971,21 @@
         var start = grid.scrollLeft;
         var dist = target - start;
         if (!dist) { anim = null; updateArrows(); return; }
+        /* 动画期间暂时关闭 scroll-snap，避免浏览器把平滑滑动直接吸附成跳变 */
+        grid.style.scrollSnapType = 'none';
         var t0 = null;
-        var dur = 320;
+        var dur = 480;
         function frame(ts) {
           if (t0 === null) t0 = ts;
           var p = Math.min(1, (ts - t0) / dur);
-          var e = 1 - Math.pow(1 - p, 3);
+          /* easeOutQuart：启动利落、收尾缓慢，滑动过程肉眼可见且高级 */
+          var e = 1 - Math.pow(1 - p, 4);
           grid.scrollLeft = start + dist * e;
           if (p < 1) {
             anim = requestAnimationFrame(frame);
           } else {
             grid.scrollLeft = target;
+            grid.style.scrollSnapType = '';
             anim = null;
             updateArrows();
           }
@@ -1014,6 +1018,7 @@
         if (!grid.clientWidth) return;   // 面板隐藏时不处理
         index = Math.max(0, Math.min(maxIndex(), index));
         if (anim) { cancelAnimationFrame(anim); anim = null; }
+        grid.style.scrollSnapType = '';
         var step = stepSize();
         if (step) grid.scrollLeft = index * step;
         updateArrows();
@@ -1241,7 +1246,7 @@
       });
     })();
   </script>
-  <script src="js/main.js?v=20261233"></script>
+  <script src="js/main.js?v=20261234"></script>
   <script>
     (function () {
       var carousels = document.querySelectorAll('.contact-carousel');
