@@ -1507,13 +1507,19 @@ address { font-style: normal; }
 .section-tab:hover { color: var(--navy); }
 .section-tab.is-active { color: var(--navy); font-weight: 700; }
 .section-tab.is-active::before { transform: translateY(-50%) scale(1); }
-/* 翻页箭头：放在首/末张卡片图片内部两侧，跟随当前标签显示 */
-.section-tab-panel { position: relative; }
+/* 翻页箭头：骑在首/末张卡片图片边缘正中（一半在图内、一半在图外），
+   尺寸随图片大小缩放；用 container query 按图片实际尺寸计算垂直中心 */
+.section-tab-panel {
+  position: relative;
+  container-type: inline-size;
+  --pa-size: clamp(30px, 3vw, 44px);
+}
 .section-tab-panel .grid-nav {
   position: absolute;
-  left: 10px;
-  right: 10px;
+  left: calc(var(--pa-size) / -2);
+  right: calc(var(--pa-size) / -2);
   top: 32%;
+  top: calc((100cqw - 4 * clamp(12px, 1.6vw, 20px)) / 10);
   transform: translateY(-50%);
   display: flex;
   align-items: center;
@@ -1526,17 +1532,26 @@ address { font-style: normal; }
 .section-tab-panel .grid-nav[hidden] { display: none; }
 .section-tab-panel .grid-nav-btn {
   pointer-events: auto;
-  width: 40px;
-  height: 40px;
+  width: var(--pa-size);
+  height: var(--pa-size);
+}
+@media (max-width: 1180px) {
+  .section-tab-panel .grid-nav {
+    top: calc((100cqw - 3 * clamp(12px, 1.6vw, 20px)) / 8);
+  }
+}
+@media (max-width: 900px) {
+  .section-tab-panel .grid-nav {
+    top: calc((100cqw - 2 * clamp(12px, 1.6vw, 20px)) / 6);
+  }
 }
 @media (max-width: 640px) {
   .section-tabs-list {
     gap: 24px;
   }
   .section-tab { font-size: 14px; }
-  .section-tab-panel .grid-nav { left: 6px; right: 6px; }
-  .section-tab-panel .grid-nav-btn { width: 32px; height: 32px; }
-  .section-tab-panel .grid-nav-btn svg { width: 20px; height: 20px; }
+  .section-tab-panel { --pa-size: 30px; }
+  .section-tab-panel .grid-nav { top: calc((100cqw - 12px) / 4); }
 }
 
 .campaign-cards {
@@ -1583,8 +1598,8 @@ address { font-style: normal; }
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
 }
 #campaign .grid-nav-btn svg {
-  width: 26px;
-  height: 26px;
+  width: 52%;
+  height: 52%;
   stroke-width: 1.6;
 }
 #campaign .grid-nav-btn:hover {
@@ -1754,7 +1769,11 @@ address { font-style: normal; }
   justify-content: space-between;
   margin-bottom: clamp(20px, 3vw, 32px);
 }
-.spotlight-wrap { position: relative; }
+.spotlight-wrap {
+  position: relative;
+  container-type: inline-size;
+  --ca-size: clamp(32px, 3.2vw, 46px);
+}
 .spotlight-grid {
   display: grid;
   grid-auto-flow: column;
@@ -1767,16 +1786,18 @@ address { font-style: normal; }
   padding-bottom: 4px;
 }
 .spotlight-grid::-webkit-scrollbar { display: none; }
+/* 箭头骑在首/末张图片边缘正中：一半图内一半图外，尺寸随图片缩放 */
 .spotlight-arrow {
   position: absolute;
   top: 45%;
+  top: calc((100cqw - 3 * clamp(14px, 1.6vw, 20px)) * 0.75 / 4);
   transform: translateY(-50%);
   z-index: 5;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--ca-size);
+  height: var(--ca-size);
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -1786,9 +1807,14 @@ address { font-style: normal; }
   cursor: pointer;
   transition: opacity 0.25s var(--ease), color 0.25s var(--ease), background-color 0.25s var(--ease);
 }
-.spotlight-arrow--prev { left: 12px; }
-.spotlight-arrow--next { right: 12px; }
-.spotlight-arrow svg { width: 20px; height: 20px; }
+.spotlight-arrow--prev { left: calc(var(--ca-size) / -2); }
+.spotlight-arrow--next { right: calc(var(--ca-size) / -2); }
+.spotlight-arrow svg { width: 46%; height: 46%; }
+@media (max-width: 1180px) {
+  .spotlight-arrow {
+    top: calc((100cqw - 2 * clamp(14px, 1.6vw, 20px)) * 0.75 / 3);
+  }
+}
 .spotlight-arrow:hover { color: #663939; }
 .spotlight-arrow:active { transform: translateY(-50%) scale(0.92); }
 /* 到头后箭头隐藏但仍占位拦截点击：不能用 pointer-events:none，
