@@ -4716,9 +4716,8 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
   background: #2b2119;
 }
 .promo-banner-card img {
-  object-position: center 52%;
-  /* 展会现场灯光偏冷偏杂，轻微降饱和 + 提暖，统一成品牌暖调 */
-  filter: saturate(0.88) contrast(1.04) brightness(0.98);
+  object-position: center 55%;
+  filter: saturate(0.98) contrast(1.02);
 }
 .promo-banner-card img {
   width: 100%;
@@ -4730,7 +4729,7 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
 .promo-banner-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 13, 10, 0.46) 0%, rgba(12, 9, 7, 0.64) 100%);
+  background: linear-gradient(180deg, rgba(34, 24, 17, 0.40) 0%, rgba(24, 16, 11, 0.60) 100%);
 }
 .promo-banner-body {
   position: absolute;
