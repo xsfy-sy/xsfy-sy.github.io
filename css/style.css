@@ -5780,3 +5780,192 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
   #exhibition .exhibition-body { padding: 18px; }
   #exhibition .exhibition-link { margin-top: 14px; }
 }
+
+/* ---------- CONTACT US 视觉优化（内容不变，统一站点风格） ---------- */
+#contact-info .block-title {
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+#contact-info .contact-grid {
+  gap: clamp(18px, 2.4vw, 30px);
+  margin-top: clamp(22px, 3vw, 34px);
+}
+
+#contact-info .contact-card {
+  padding: clamp(24px, 3.2vw, 38px);
+  min-height: clamp(276px, 28vw, 330px);
+  border: 1px solid rgba(0, 55, 100, 0.08);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%);
+  box-shadow: 0 1px 2px rgba(26, 22, 16, 0.03), 0 12px 32px rgba(26, 22, 16, 0.05);
+  transition: box-shadow 0.45s var(--ease), border-color 0.45s var(--ease), transform 0.45s var(--ease);
+}
+/* 去掉原来发白的照片叠层，改为极淡的香槟光晕 */
+#contact-info .contact-card::after {
+  background-image: radial-gradient(120% 85% at 100% 0%, rgba(176, 137, 90, 0.07), rgba(176, 137, 90, 0) 62%);
+  opacity: 1;
+}
+#contact-info .contact-card:hover::after { opacity: 1; }
+#contact-info .contact-card::before { display: none; }
+#contact-info .contact-card:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF9 100%);
+  border-color: rgba(0, 55, 100, 0.16);
+  box-shadow: 0 2px 6px rgba(26, 22, 16, 0.04), 0 20px 46px rgba(26, 22, 16, 0.09);
+  transform: translateY(-3px);
+}
+
+/* 卡片头：图标沉入浅金方底，标题统一 Jost + 深蓝 */
+#contact-info .contact-card-head {
+  gap: 12px;
+  margin-bottom: clamp(16px, 2vw, 22px);
+  padding: 0 84px clamp(13px, 1.5vw, 17px) 0;
+  border-bottom: 1px solid rgba(0, 55, 100, 0.10);
+}
+#contact-info .contact-icon {
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 9px;
+  background: rgba(176, 137, 90, 0.10);
+  color: var(--gold);
+}
+#contact-info .contact-card:hover .contact-icon { color: var(--gold); transform: none; }
+#contact-info .contact-card-head h3 {
+  font-family: var(--sans);
+  font-size: clamp(17px, 1.4vw, 19px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+#contact-info .contact-card:hover .contact-card-head h3 { color: var(--navy); }
+
+/* 正文：公司信息 */
+#contact-info .contact-detail { flex: 1 1 auto; }
+#contact-info .contact-detail p {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+#contact-info .company-carousel .contact-detail p {
+  margin-bottom: 6px;
+  line-height: 1.85;
+}
+#contact-info .company-carousel .contact-detail p:first-child {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--navy);
+}
+#contact-info .company-carousel .contact-detail p:last-child { margin-bottom: 0; }
+#contact-info .contact-card:hover .contact-detail p { color: var(--ink-soft); }
+#contact-info .contact-card:hover .company-carousel .contact-detail p:first-child { color: var(--navy); }
+#contact-info .contact-detail a { color: var(--navy); font-weight: 500; }
+#contact-info .contact-detail a:hover { color: var(--gold); }
+
+/* 正文：联系人 */
+#contact-info .contact-name {
+  font-family: var(--serif);
+  font-size: clamp(21px, 1.9vw, 25px);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: var(--navy);
+  margin: 0 0 7px;
+}
+#contact-info .contact-position {
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  margin: 0 0 clamp(16px, 2vw, 22px);
+}
+#contact-info .contact-label {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--taupe);
+}
+
+/* View Map：小号金色文字链 */
+#contact-info .map-link {
+  margin-top: 2px;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+#contact-info .map-link:hover { opacity: 1; color: var(--navy); }
+
+/* 按钮：与全站胶囊按钮一致 */
+#contact-info .contact-actions {
+  margin-top: clamp(18px, 2vw, 26px);
+  gap: 10px;
+}
+#contact-info .contact-actions .btn {
+  padding: 10px 22px;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+}
+#contact-info .contact-actions .btn-solid { background: var(--navy); border-color: var(--navy); }
+#contact-info .contact-actions .btn-solid:hover { background: #002B4E; border-color: #002B4E; }
+#contact-info .contact-actions .btn-outline { color: var(--navy); border-color: rgba(0, 55, 100, 0.24); }
+#contact-info .contact-actions .btn-outline:hover {
+  background: rgba(0, 55, 100, 0.06);
+  color: var(--navy);
+  border-color: rgba(0, 55, 100, 0.35);
+}
+
+/* 翻页箭头：移到卡片右上，细描边圆形，不再压住正文 */
+#contact-info .contact-nav {
+  top: calc(clamp(24px, 3.2vw, 38px) - 3px);
+  left: auto;
+  transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(0, 55, 100, 0.16);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--navy);
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+#contact-info .contact-nav:hover {
+  background: rgba(0, 55, 100, 0.06);
+  border-color: rgba(0, 55, 100, 0.30);
+  color: var(--navy);
+}
+#contact-info .contact-nav-prev { right: calc(clamp(24px, 3.2vw, 38px) + 38px); }
+#contact-info .contact-nav-next { right: clamp(24px, 3.2vw, 38px); }
+#contact-info .contact-nav svg { width: 15px; height: 15px; stroke-width: 1.8; }
+
+/* 底部指示器：与全站一致的短横条 */
+#contact-info .contact-dots {
+  gap: 6px;
+  padding: 16px 0 0;
+  margin-top: 6px;
+}
+#contact-info .contact-dot {
+  width: 18px;
+  height: 3px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(0, 55, 100, 0.18);
+}
+#contact-info .contact-dot:hover { background: rgba(0, 55, 100, 0.35); }
+#contact-info .contact-dot.active { background: var(--navy); }
+
+@media (max-width: 900px) {
+  #contact-info .contact-card { padding: 20px; min-height: 0; }
+  #contact-info .contact-card-head { padding-right: 78px; }
+  #contact-info .contact-nav { top: 15px; width: 28px; height: 28px; }
+  #contact-info .contact-nav-prev { right: 56px; }
+  #contact-info .contact-nav-next { right: 20px; }
+  #contact-info .contact-actions { flex-direction: column; }
+}
