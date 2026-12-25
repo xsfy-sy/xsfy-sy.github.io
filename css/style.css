@@ -4846,3 +4846,69 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
   border-color: rgba(255, 246, 219, 0.88);
   box-shadow: 0 0 26px rgba(255, 234, 178, 0.32);
 }
+
+/* ---------- 顶部公告条：B2B 信息增强（三段式，参照 bedsure） ---------- */
+.top-nav-promo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.top-nav-promo-text {
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+.top-nav-promo-link {
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.3s var(--ease);
+}
+.top-nav-promo-link:hover { color: #FBFDDF; }
+
+.top-nav-meta {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin-right: clamp(10px, 1.4vw, 18px);
+}
+.top-nav-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.94);
+  white-space: nowrap;
+}
+.top-nav-meta-item svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  opacity: 0.9;
+}
+
+@media (max-width: 1180px) {
+  .top-nav-promo { display: none; }
+}
+@media (max-width: 980px) {
+  .top-nav-meta { display: none; }
+}
+
+/* 修正：右侧组内公司名给定宽度（内部条为绝对定位），OEM 信息紧随其后靠右 */
+.top-nav-right-group {
+  justify-content: flex-end;
+  gap: clamp(10px, 1.4vw, 18px);
+}
+.top-nav-right-group .top-rotator {
+  width: clamp(190px, 17vw, 232px);
+  flex: 0 0 auto;
+}
