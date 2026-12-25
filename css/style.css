@@ -1447,7 +1447,7 @@ address { font-style: normal; }
 }
 
 /* ---------- 主题活动卡片网格 ---------- */
-#campaign.section { padding-top: clamp(40px, 5vw, 76px); padding-bottom: clamp(16px, 2vw, 28px); }
+#campaign.section { padding-top: clamp(27px, 3.4vw, 51px); padding-bottom: clamp(16px, 2vw, 28px); }
 #campaign .block-title {
   font-family: var(--sans);
   font-size: clamp(15px, 1.8vw, 20px);
