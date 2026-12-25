@@ -4786,37 +4786,29 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
 
 /* ---------- 首页 Hero 公司名：霓虹发光字（参照 bedsure 节日发光文字） ---------- */
 #hero .hero-eyebrow {
-  color: #FFFFFB;
+  color: #FFFDF4;
   font-weight: 700;
   letter-spacing: 0.16em;
-  -webkit-text-stroke: 0.45px rgba(255, 250, 218, 0.85);
+  /* 实心描边让字芯边缘锐利，模糊感只留在字外的光晕层 */
+  -webkit-text-stroke: 0.7px #FFFDF4;
   text-shadow:
-    0 0 1px rgba(255, 255, 255, 1),
-    0 0 4px rgba(255, 252, 235, 1),
-    0 0 11px rgba(255, 241, 194, 0.98),
-    0 0 22px rgba(255, 224, 148, 0.90),
-    0 0 38px rgba(255, 203, 106, 0.75),
-    0 0 62px rgba(255, 182, 78, 0.55);
+    0 0 14px rgba(255, 228, 156, 0.85),
+    0 0 30px rgba(255, 206, 112, 0.62),
+    0 0 52px rgba(255, 188, 88, 0.42);
   animation: heroNameGlow 4.2s ease-in-out infinite;
 }
 @keyframes heroNameGlow {
   0%, 100% {
     text-shadow:
-      0 0 1px rgba(255, 255, 255, 0.95),
-      0 0 4px rgba(255, 252, 235, 0.92),
-      0 0 10px rgba(255, 241, 194, 0.86),
-      0 0 20px rgba(255, 224, 148, 0.74),
-      0 0 34px rgba(255, 203, 106, 0.58),
-      0 0 54px rgba(255, 182, 78, 0.42);
+      0 0 12px rgba(255, 228, 156, 0.78),
+      0 0 26px rgba(255, 206, 112, 0.54),
+      0 0 46px rgba(255, 188, 88, 0.36);
   }
   50% {
     text-shadow:
-      0 0 1px rgba(255, 255, 255, 1),
-      0 0 5px rgba(255, 253, 240, 1),
-      0 0 13px rgba(255, 244, 204, 1),
-      0 0 26px rgba(255, 227, 156, 0.96),
-      0 0 44px rgba(255, 206, 112, 0.84),
-      0 0 72px rgba(255, 185, 82, 0.66);
+      0 0 17px rgba(255, 232, 168, 0.96),
+      0 0 36px rgba(255, 210, 122, 0.74),
+      0 0 62px rgba(255, 190, 92, 0.52);
   }
 }
 @media (max-width: 640px) {
@@ -4824,4 +4816,35 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
 }
 @media (prefers-reduced-motion: reduce) {
   #hero .hero-eyebrow { animation: none; }
+}
+
+/* ---------- Hero 按钮：奶油白胶囊（参照 bedsure 节日横幅按钮） ---------- */
+.hero-cta .btn,
+.hero-cta .btn-solid {
+  letter-spacing: 0.14em;
+}
+.hero-cta .btn-solid {
+  background: #FBF3DC;
+  color: #241C12;
+  border-color: #FBF3DC;
+  box-shadow: 0 0 18px rgba(255, 228, 162, 0.42), 0 6px 20px rgba(18, 12, 7, 0.20);
+}
+.hero-cta .btn-solid:hover {
+  background: #FFFCF2;
+  border-color: #FFFCF2;
+  color: #241C12;
+  opacity: 1;
+  box-shadow: 0 0 26px rgba(255, 234, 178, 0.62), 0 8px 24px rgba(18, 12, 7, 0.24);
+}
+.hero-cta .btn-ghost {
+  background: transparent;
+  color: #FFF9EA;
+  border-color: rgba(255, 241, 208, 0.55);
+  box-shadow: 0 0 16px rgba(255, 228, 162, 0.16);
+}
+.hero-cta .btn-ghost:hover {
+  background: rgba(255, 246, 219, 0.10);
+  color: #fff;
+  border-color: rgba(255, 246, 219, 0.88);
+  box-shadow: 0 0 26px rgba(255, 234, 178, 0.32);
 }
