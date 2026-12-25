@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261270" />
+  <link rel="stylesheet" href="css/style.css?v=20261273" />
   <link rel="preload" as="image" href="assets/images/hero-lp-01.jpg" />
   <link rel="preload" as="image" href="assets/images/hero-lp-14.jpg" />
 </head>
@@ -637,7 +637,15 @@
     <section class="showcase section" id="showcase" aria-label="OEM capabilities and featured ranges">
       <div class="container showcase-grid">
         <figure class="showcase-media reveal">
-          <img src="assets/images/exhibition-heimtextil-2.jpg" alt="HEILIGS PIER home textile samples on display at Heimtextil" loading="lazy" />
+          <video class="showcase-video" id="showcaseVideo" muted loop playsinline preload="none"
+                 poster="assets/images/promo-banner-dark2.jpg"
+                 aria-label="Warm knit throw on ivory cotton bedding">
+            <source src="assets/videos/showcase-bedding.mp4" type="video/mp4" />
+          </video>
+          <button type="button" class="showcase-video-toggle" id="showcaseVideoToggle" aria-label="Pause video">
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2"/></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.6c0-.9 1-1.4 1.7-.9l8 6.4c.6.5.6 1.4 0 1.9l-8 6.4c-.7.5-1.7 0-1.7-.9V5.6z"/></svg>
+          </button>
           <figcaption class="showcase-caption">
             <span class="showcase-eyebrow">Since 2008 · Ningbo, China</span>
             <p class="showcase-brand">HEILIGS PIER</p>
@@ -1377,6 +1385,54 @@
       }).catch(function () {
         render([]);
       });
+    })();
+  </script>
+  <script>
+    /* 品牌实力板块视频：进入视口自动播放，点击按钮切换播放/暂停，离开视口暂停省流量 */
+    (function () {
+      var video = document.getElementById('showcaseVideo');
+      var toggle = document.getElementById('showcaseVideoToggle');
+      if (!video) return;
+      var userPaused = false;
+
+      function setState(playing) {
+        if (!toggle) return;
+        toggle.classList.toggle('is-playing', playing);
+        toggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+      }
+
+      function tryPlay() {
+        if (userPaused) return;
+        var pr = video.play();
+        if (pr && pr.catch) pr.catch(function () { setState(false); });
+      }
+
+      video.addEventListener('play', function () { setState(true); });
+      video.addEventListener('pause', function () { setState(false); });
+
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          if (video.paused) {
+            userPaused = false;
+            tryPlay();
+          } else {
+            userPaused = true;
+            video.pause();
+          }
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) tryPlay();
+            else video.pause();
+          });
+        }, { threshold: 0.35 });
+        io.observe(video);
+      } else {
+        tryPlay();
+      }
     })();
   </script>
   <script src="js/main.js?v=20261234"></script>
