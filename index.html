@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=20261264" />
+  <link rel="stylesheet" href="css/style.css?v=20261267" />
   <link rel="preload" as="image" href="assets/images/hero-lp-01.jpg" />
   <link rel="preload" as="image" href="assets/images/hero-lp-14.jpg" />
 </head>
@@ -560,6 +560,22 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8 12h8M13 8l4 4-4 4" /></svg>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ 品牌实力 + 精选产品（参照 bedsure 左右双栏板块） ============ -->
+    <section class="showcase section" id="showcase" aria-label="OEM capabilities and featured ranges">
+      <div class="container showcase-grid">
+        <figure class="showcase-media reveal">
+          <img src="assets/images/exhibition-heimtextil-2.jpg" alt="HEILIGS PIER home textile samples on display at Heimtextil" loading="lazy" />
+          <figcaption class="showcase-caption">
+            <span class="showcase-eyebrow">Since 2008 · Ningbo, China</span>
+            <p class="showcase-brand">HEILIGS PIER</p>
+            <p class="showcase-desc">In-house weaving, quilting and packing — full OEM / ODM programmes from yarn to finished bedding.</p>
+            <a href="contact.html" class="showcase-btn">Explore Our Mill</a>
+          </figcaption>
+        </figure>
+        <div class="showcase-products" id="showcaseGrid" aria-live="polite"></div>
       </div>
     </section>
 
@@ -1266,6 +1282,100 @@
         finish(all);
       }).catch(function () {
         finish([]);
+      });
+    })();
+  </script>
+  <script>
+    /* 品牌实力板块右侧精选产品：按品类各取一款，最多 6 款（2 列 × 3 行） */
+    (function () {
+      var grid = document.getElementById('showcaseGrid');
+      if (!grid) return;
+
+      var MAX = 6;
+
+      function catLabel(cat) {
+        if (!cat) return 'Home Textile';
+        return String(cat).split('-').map(function (w) {
+          return w.charAt(0).toUpperCase() + w.slice(1);
+        }).join(' ');
+      }
+
+      function pickDiverse(list) {
+        var seen = {};
+        var out = [];
+        list.forEach(function (p) {
+          var key = p.category || 'other';
+          if (out.length < MAX && !seen[key]) {
+            seen[key] = true;
+            out.push(p);
+          }
+        });
+        if (out.length < MAX) {
+          list.forEach(function (p) {
+            if (out.length < MAX && out.indexOf(p) === -1) out.push(p);
+          });
+        }
+        return out;
+      }
+
+      function render(list) {
+        grid.innerHTML = '';
+        list.forEach(function (p) {
+          var firstImg = (p.images && p.images[0]) || '';
+          var secondImg = (p.images && p.images[1]) || firstImg;
+          var moq = p.moq ? ('MOQ: ' + p.moq) : 'OEM / ODM';
+          var tags = [p.material, p.size, p.color].filter(Boolean).slice(0, 2);
+          if (!tags.length) tags = ['OEM', 'Custom size'];
+          var article = document.createElement('article');
+          article.className = 'product-card';
+          article.innerHTML =
+            '<a href="product-detail.html?id=' + encodeURIComponent(p.id) + '" class="product-link">' +
+              '<figure class="product-media">' +
+                (firstImg ? '<img src="' + firstImg + '" alt="' + (p.name || 'Product') + '" loading="lazy" />' : '') +
+              '</figure>' +
+            '</a>' +
+            '<div class="product-info">' +
+              '<p class="product-cat">' + catLabel(p.category) + '</p>' +
+              '<h3>' + (p.name || 'Featured range') + '</h3>' +
+              '<p class="product-moq">' + moq + '</p>' +
+              '<div class="product-tags">' +
+                tags.map(function (t) { return '<span class="product-tag">' + t + '</span>'; }).join('') +
+              '</div>' +
+            '</div>';
+          grid.appendChild(article);
+          var link = article.querySelector('.product-link');
+          var img = article.querySelector('img');
+          if (link && img && p.images && p.images.length >= 2) {
+            link.addEventListener('mouseenter', function () { img.src = secondImg; });
+            link.addEventListener('mouseleave', function () { img.src = firstImg; });
+          }
+        });
+      }
+
+      var wait = (typeof ProductsDB !== 'undefined' && ProductsDB.withTimeout)
+        ? ProductsDB.withTimeout
+        : function (p) { return p; };
+
+      var pdbP = wait(Promise.resolve()
+        .then(function () {
+          if (typeof ProductsDB === 'undefined' || !ProductsDB.getAll) return Promise.reject(new Error('missing'));
+          return ProductsDB.getAll();
+        })
+        .then(function (list) { return list || []; })
+        .catch(function () { return []; }), 3000, []);
+
+      var jsonP = wait(fetch('js/default-products.json')
+        .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+        .then(function (list) { return Array.isArray(list) ? list : []; })
+        .catch(function () { return []; }), 6000, []);
+
+      Promise.all([pdbP, jsonP]).then(function (results) {
+        var pdbList = results[0];
+        var jsonList = results[1];
+        var all = (pdbList && pdbList.length) ? pdbList : jsonList;
+        render(pickDiverse(all || []));
+      }).catch(function () {
+        render([]);
       });
     })();
   </script>

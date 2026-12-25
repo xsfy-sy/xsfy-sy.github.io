@@ -4912,3 +4912,154 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
   width: clamp(190px, 17vw, 232px);
   flex: 0 0 auto;
 }
+
+/* ---------- 品牌实力 + 精选产品双栏板块（参照 bedsure） ---------- */
+.showcase.section {
+  padding-top: clamp(8px, 1.2vw, 18px);
+  padding-bottom: clamp(8px, 1.2vw, 18px);
+}
+.showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(14px, 1.6vw, 22px);
+  align-items: stretch;
+}
+.showcase-media {
+  position: relative;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 480px;
+  background: #2b2119;
+}
+.showcase-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.showcase-media:hover img { transform: scale(1.04); }
+.showcase-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 9, 6, 0) 32%, rgba(12, 9, 6, 0.30) 58%, rgba(12, 9, 6, 0.78) 100%);
+  pointer-events: none;
+}
+.showcase-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: clamp(20px, 2.4vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.showcase-eyebrow {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.showcase-brand {
+  font-family: var(--sans);
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #fff;
+  line-height: 1.3;
+}
+.showcase-desc {
+  max-width: 400px;
+  font-family: var(--sans);
+  font-size: clamp(12.5px, 1.05vw, 14px);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+}
+.showcase-btn {
+  margin-top: 10px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.showcase-btn:hover { background: #F3EDE1; transform: translateY(-1px); }
+
+.showcase-products {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.1vw, 16px) clamp(10px, 1.1vw, 16px);
+  align-content: start;
+}
+.showcase-products .product-media { border-radius: 10px; }
+.showcase-products .product-info { padding: 9px 2px 0; }
+.showcase-products .product-info .product-cat {
+  margin: 0 0 3px;
+  font-size: 11px;
+  color: #7a7a7a;
+  text-transform: capitalize;
+}
+.showcase-products .product-info h3 {
+  font-family: var(--sans);
+  font-size: clamp(12px, 0.92vw, 13.5px);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--navy);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.showcase-products .product-info .product-moq {
+  margin: 3px 0 0;
+  font-size: clamp(11.5px, 0.9vw, 12.5px);
+  font-weight: 600;
+  color: var(--navy);
+}
+.showcase-products .product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+.showcase-products .product-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border: 1px solid rgba(0, 55, 100, 0.16);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 10px;
+  color: var(--navy);
+}
+
+@media (max-width: 980px) {
+  .showcase-grid { grid-template-columns: 1fr; }
+  .showcase-media { min-height: 0; aspect-ratio: 16 / 10; }
+  .showcase-desc { max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .showcase-media { aspect-ratio: 4 / 3; }
+  .showcase-caption { padding: 18px; gap: 4px; }
+  .showcase-desc { font-size: 12px; }
+  .showcase-btn { padding: 10px 20px; font-size: 12.5px; margin-top: 8px; }
+  /* 手机上三列太挤，回到两列更易读 */
+  .showcase-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .showcase-products .product-info h3 { font-size: 13px; }
+  .showcase-products .product-info .product-moq { font-size: 12.5px; }
+}
