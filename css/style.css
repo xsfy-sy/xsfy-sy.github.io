@@ -4791,24 +4791,22 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
   letter-spacing: 0.16em;
   /* 实心描边让字芯边缘锐利，模糊感只留在字外的光晕层 */
   -webkit-text-stroke: 0.7px #FFFDF4;
+  /* 只保留贴字的近距离柔光，不再向四周大范围晕染 */
   text-shadow:
-    0 0 14px rgba(255, 228, 156, 0.85),
-    0 0 30px rgba(255, 206, 112, 0.62),
-    0 0 52px rgba(255, 188, 88, 0.42);
+    0 0 6px rgba(255, 231, 163, 0.72),
+    0 0 13px rgba(255, 209, 118, 0.42);
   animation: heroNameGlow 4.2s ease-in-out infinite;
 }
 @keyframes heroNameGlow {
   0%, 100% {
     text-shadow:
-      0 0 12px rgba(255, 228, 156, 0.78),
-      0 0 26px rgba(255, 206, 112, 0.54),
-      0 0 46px rgba(255, 188, 88, 0.36);
+      0 0 5px rgba(255, 231, 163, 0.64),
+      0 0 11px rgba(255, 209, 118, 0.36);
   }
   50% {
     text-shadow:
-      0 0 17px rgba(255, 232, 168, 0.96),
-      0 0 36px rgba(255, 210, 122, 0.74),
-      0 0 62px rgba(255, 190, 92, 0.52);
+      0 0 8px rgba(255, 234, 172, 0.86),
+      0 0 16px rgba(255, 211, 124, 0.52);
   }
 }
 @media (max-width: 640px) {
