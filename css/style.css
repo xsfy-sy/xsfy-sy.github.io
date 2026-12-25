@@ -5098,3 +5098,538 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
   .showcase-products .product-info h3 { font-size: 13px; }
   .showcase-products .product-info .product-moq { font-size: 12.5px; }
 }
+
+/* ---------- 面料指南（参照 bedsure Find the Perfect Fabric for You） ---------- */
+.fabric.section { padding-top: clamp(28px, 3.2vw, 52px); padding-bottom: clamp(8px, 1vw, 14px); }
+.fabric-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(18px, 2vw, 28px);
+}
+.fabric-title {
+  font-family: var(--sans);
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.fabric-sub {
+  margin-top: 8px;
+  max-width: 560px;
+  font-size: clamp(13px, 1.15vw, 14.5px);
+  line-height: 1.7;
+  color: #7a7a7a;
+}
+.fabric-quiz {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background-color 0.3s var(--ease);
+}
+.fabric-quiz:hover { background: #002B4E; }
+
+.fabric-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 22px);
+}
+.fabric-card { display: flex; flex-direction: column; }
+.fabric-media {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+.fabric-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.fabric-card:hover .fabric-media img { transform: scale(1.05); }
+.fabric-name {
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.fabric-desc {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6f6f6f;
+}
+.fabric-specs {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fabric-specs li {
+  position: relative;
+  padding-left: 12px;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #7f7f7f;
+}
+.fabric-specs li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(0, 55, 100, 0.35);
+}
+.fabric-cta {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--navy);
+  border-bottom: 1px solid rgba(0, 55, 100, 0.3);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.fabric-cta:hover { color: #663939; border-color: #663939; }
+
+/* ---------- 套装一站式采购（参照 bedsure Gentle Touch, All in One） ---------- */
+.bundle.section { padding-top: clamp(10px, 1.4vw, 20px); padding-bottom: clamp(10px, 1.4vw, 20px); }
+.bundle-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: clamp(300px, 34vw, 460px);
+  background: #2b2119;
+  display: flex;
+}
+.bundle-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.bundle-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(20, 13, 9, 0.78) 0%, rgba(20, 13, 9, 0.52) 46%, rgba(20, 13, 9, 0.16) 100%);
+}
+.bundle-body {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(22px, 2.8vw, 40px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(20px, 3vw, 48px);
+}
+.bundle-text { max-width: 460px; color: #fff; }
+.bundle-title {
+  font-family: var(--sans);
+  font-size: clamp(21px, 2.3vw, 31px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.bundle-sub {
+  margin-top: 10px;
+  font-size: clamp(12.5px, 1.1vw, 14px);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.86);
+}
+.bundle-tabs {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bundle-tab {
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: all 0.3s var(--ease);
+}
+.bundle-tab:hover { border-color: rgba(255, 255, 255, 0.8); color: #fff; }
+.bundle-tab.is-active {
+  background: #fff;
+  border-color: #fff;
+  color: var(--navy);
+}
+.bundle-panel {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(200px, 22vw, 268px);
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+}
+.bundle-panel-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #f3eee4;
+}
+.bundle-panel-media img { width: 100%; height: 100%; object-fit: cover; }
+.bundle-panel-info { padding: 10px 2px 4px; }
+.bundle-panel-cat {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+.bundle-panel-info h3 {
+  margin-top: 4px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.4;
+}
+.bundle-panel-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #6f6f6f;
+}
+.bundle-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+.bundle-dot {
+  width: 16px;
+  height: 3px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(0, 55, 100, 0.18);
+  transition: background-color 0.3s var(--ease);
+}
+.bundle-dot.is-active { background: var(--navy); }
+.bundle-arrows {
+  position: absolute;
+  top: 50%;
+  left: -18px;
+  right: -18px;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.bundle-arrow {
+  pointer-events: auto;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  box-shadow: 0 2px 8px rgba(20, 14, 8, 0.18);
+}
+.bundle-arrow svg { width: 15px; height: 15px; }
+.bundle-arrow:hover { background: #fff; }
+
+@media (max-width: 1180px) {
+  .fabric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .fabric-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .bundle-body { flex-direction: column; align-items: stretch; gap: 18px; }
+  .bundle-panel { width: 100%; display: flex; gap: 12px; align-items: center; }
+  .bundle-panel-media { width: 120px; flex: 0 0 120px; }
+  .bundle-arrows { display: none; }
+}
+@media (max-width: 640px) {
+  .fabric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fabric-title { font-size: 19px; }
+  .bundle-card { min-height: 0; }
+  .bundle-panel { flex-direction: row; }
+}
+
+/* ---------- 认证与合规（参照 bedsure Trusted Worldwide） ---------- */
+.cert.section { padding-top: clamp(10px, 1.4vw, 20px); padding-bottom: clamp(10px, 1.4vw, 20px); }
+.cert-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(18px, 2.4vw, 36px);
+  align-items: stretch;
+}
+.cert-title {
+  font-family: var(--sans);
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.cert-sub {
+  margin-top: 8px;
+  max-width: 560px;
+  font-size: clamp(13px, 1.1vw, 14px);
+  line-height: 1.7;
+  color: #7a7a7a;
+}
+.cert-cards {
+  margin-top: clamp(16px, 2vw, 26px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 18px);
+}
+.cert-card {
+  padding: clamp(14px, 1.5vw, 20px);
+  border: 1px solid rgba(0, 55, 100, 0.10);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+}
+.cert-icon {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.cert-icon svg { width: 100%; height: 100%; }
+.cert-card h3 {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.4;
+}
+.cert-card p {
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: #767676;
+}
+.cert-media {
+  position: relative;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 260px;
+  background: #2b2119;
+}
+.cert-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  transition: transform 1.1s var(--ease);
+}
+.cert-media:hover img { transform: scale(1.03); }
+.cert-media-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(12, 9, 6, 0) 0%, rgba(12, 9, 6, 0.66) 100%);
+}
+.cert-media-sep { width: 1px; height: 10px; background: rgba(255, 255, 255, 0.5); }
+
+/* ---------- 合作流程（深色双栏，参照 bedsure Loved By Our Customers） ---------- */
+.process.section { padding-top: 0; padding-bottom: 0; }
+.process-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 3.4vw, 56px);
+  align-items: center;
+  padding: clamp(26px, 3.2vw, 44px) clamp(22px, 3vw, 46px);
+  border-radius: 14px;
+  background: #6B5744;
+  color: #fff;
+}
+.process-title {
+  font-family: var(--sans);
+  font-size: clamp(20px, 2.1vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.process-sub {
+  margin-top: 10px;
+  max-width: 460px;
+  font-size: clamp(12.5px, 1.1vw, 14px);
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.82);
+}
+.process-stats {
+  margin: clamp(18px, 2.4vw, 30px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: clamp(18px, 3vw, 40px);
+}
+.process-stats li { display: flex; flex-direction: column; gap: 2px; }
+.process-stats strong {
+  font-family: var(--sans);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.1;
+}
+.process-stats span {
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
+}
+.process-viewport { overflow: hidden; }
+.process-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.process-slide {
+  flex: 0 0 100%;
+  padding: clamp(18px, 2vw, 26px);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.process-step {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.process-slide h3 {
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 600;
+  color: #fff;
+}
+.process-slide p {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: rgba(255, 255, 255, 0.84);
+}
+.process-dots {
+  display: flex;
+  gap: 7px;
+  margin-top: 14px;
+  justify-content: center;
+}
+.process-dot {
+  width: 20px;
+  height: 3px;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.32);
+  transition: background-color 0.3s var(--ease);
+}
+.process-dot.is-active { background: #fff; }
+
+/* ---------- 实拍图集（参照 bedsure Cozy Living IRL） ---------- */
+.mill.section { padding-top: clamp(12px, 1.6vw, 22px); padding-bottom: clamp(4px, 0.8vw, 10px); }
+.mill-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+}
+.mill-title {
+  font-family: var(--sans);
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.mill-sub {
+  margin-top: 6px;
+  font-size: clamp(12.5px, 1.05vw, 13.5px);
+  color: #7a7a7a;
+}
+.mill-all {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--navy);
+  border-bottom: 1px solid rgba(0, 55, 100, 0.3);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.mill-all:hover { color: #663939; border-color: #663939; }
+.mill-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 16px);
+}
+.mill-item {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #2b2119;
+}
+.mill-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+.mill-item:hover img { transform: scale(1.05); }
+.mill-label {
+  position: absolute;
+  left: 12px;
+  bottom: 11px;
+  z-index: 2;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(10, 7, 4, 0.6);
+}
+.mill-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 9, 6, 0) 55%, rgba(12, 9, 6, 0.55) 100%);
+  pointer-events: none;
+}
+
+@media (max-width: 980px) {
+  .cert-grid { grid-template-columns: 1fr; }
+  .cert-media { min-height: 220px; aspect-ratio: 16 / 9; }
+  .process-grid { grid-template-columns: 1fr; gap: 20px; }
+  .mill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cert-cards { grid-template-columns: 1fr; }
+  .process-stats { gap: 18px; }
+  .mill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mill-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
