@@ -4915,7 +4915,7 @@ a.trade-strip-tag:hover { background: rgba(255, 255, 255, 0.14); border-color: #
 
 /* ---------- 品牌实力 + 精选产品双栏板块（参照 bedsure） ---------- */
 .showcase.section {
-  padding-top: clamp(8px, 1.2vw, 18px);
+  padding-top: clamp(48px, 5.2vw, 84px);
   padding-bottom: clamp(8px, 1.2vw, 18px);
 }
 .showcase-grid {
